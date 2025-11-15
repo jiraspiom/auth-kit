@@ -1,15 +1,15 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src/index.ts'],
+  entry: ['src/index.ts', 'src/route/[...nextauth].ts'],
   format: ['cjs', 'esm'],
   dts: true,
   splitting: false,
   sourcemap: true,
   clean: true,
   target: 'es2020',
-  platform: 'browser',
+  platform: 'node', // ← MUDOU: agora é node (API route)
   esbuildOptions(options) {
-    options.jsx = 'automatic'; // React 18+ (import automático)
+    options.jsx = 'automatic';
   },
 });

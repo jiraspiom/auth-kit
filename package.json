@@ -1,6 +1,6 @@
 {
   "name": "@jiraspiom/auth-kit",
-  "version": "1.0.2",
+  "version": "1.0.5",
   "description": "Kit de login reutilizável com NextAuth + tela pronta",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -10,6 +10,18 @@
   "scripts": {
     "build": "tsup src --dts",
     "dev": "tsup src --watch"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./api/auth": {
+      "import": "./dist/route/[...nextauth].mjs",
+      "require": "./dist/route/[...nextauth].js",
+      "types": "./dist/route/[...nextauth].d.ts"
+    }
   },
   "keywords": ["nextjs", "auth", "login", "next-auth"],
   "author": "jiraspiom@gmail.com",

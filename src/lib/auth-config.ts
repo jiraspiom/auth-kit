@@ -1,8 +1,8 @@
-import NextAuth from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
 import CredentialsProvider from 'next-auth/providers/credentials';
+import type { NextAuthOptions } from 'next-auth';
 
-export default NextAuth({
+export const authOptions: NextAuthOptions = {
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -15,9 +15,11 @@ export default NextAuth({
         password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
-        // Substitua por sua lógica de login (ex: Prisma, banco, etc)
-        if (credentials?.email === 'user@example.com' && credentials?.password === '123') {
-          return { id: '1', name: 'User', email: 'user@example.com' };
+        const demoEmail = process.env.DEMO_EMAIL || 'user@example.com';
+        const demoPassword = process.env.DEMO_PASSWORD || '123';
+
+        if (credentials?.email === demoEmail && credentials?.password === demoPassword) {
+          return { id: '1', name: 'Demo User', email: demoEmail };
         }
         return null;
       },
@@ -26,4 +28,5 @@ export default NextAuth({
   pages: {
     signIn: '/auth/login',
   },
-});
+  secret: process.env.NEXTAUTH_SECRET,
+};
