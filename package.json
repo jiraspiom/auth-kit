@@ -1,0 +1,29 @@
+{
+  "name": "@jiraspiom/auth-kit",
+  "version": "1.0.2",
+  "description": "Kit de login reutilizável com NextAuth + tela pronta",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src --dts",
+    "dev": "tsup src --watch"
+  },
+  "keywords": ["nextjs", "auth", "login", "next-auth"],
+  "author": "jiraspiom@gmail.com",
+  "license": "ISC",
+  "type": "commonjs",
+  "peerDependencies": {
+    "next": "^16.0.3",
+    "next-auth": "^4.24.13",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}
